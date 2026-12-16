@@ -1,0 +1,54 @@
+# Contributing to pytest-tla
+
+## Reproduce an issue
+
+Open a [GitHub issue](https://github.com/AndyHsiungDev/pytest-tla/issues)
+with the smallest model and pytest test that demonstrate the problem.
+Include the command, expected result, actual output, OS and versions of
+Python, pytest, pytest-tla, Java and TLC. Remove credentials, customer data
+and private paths from traces and logs.
+
+## Set up a checkout
+
+Use Python 3.11+ and Java on PATH. The regression workflow uses Java 25.
+Download [tla2tools.jar 1.7.4](https://github.com/tlaplus/tlaplus/releases/tag/v1.7.4)
+and run these commands from the repository root on macOS or Linux.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+export TLA2TOOLS_JAR=/absolute/path/to/tla2tools.jar
+python -m pip install -e '.[examples,generation]'
+python -m pytest -q examples/test_approval.py
+python -m pytest -q -W error
+```
+
+The [example guide](examples/README.md) explains the framework fixtures.
+For a checker failure, start with the [verdict guide](docs/runtime.md).
+See the [implementation plan](docs/implementation-plan.md) for design context.
+
+## Submit a pull request
+
+1. Work on a branch. Describe the behavior or documentation gap you want to address.
+2. For a behavior change, add a focused regression test first. Derive the
+   expected outcome independently of the implementation. For trace changes,
+   include a valid history and one that fails at a known observation.
+3. Run the focused checks and the full suite. Update examples and docs when
+   public behavior changes. Keep optional framework imports out of the plugin.
+4. Include the motivation, commands run and any skipped checks in the PR.
+   For changes to protected writers, review the [impact workflow](docs/regression.md)
+   and the bindings in `pytest-tla.toml`.
+
+## Check distribution artifacts
+
+In a fresh checkout with an empty dist directory, run
+
+```sh
+python -m pip install build twine
+python -m build
+python -m twine check --strict dist/*
+```
+
+The source archive includes the examples. The wheel installs the plugin.
+To smoke-test discovery, install the wheel in a fresh virtual environment
+and run the two-file [quickstart](README.md#quickstart) outside the checkout.

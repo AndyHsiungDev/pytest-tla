@@ -1,0 +1,10 @@
+flowchart TD
+    accTitle: From a pytest test to a trace verdict
+    accDescr: The recorder captures application state. TLC checks whether one model path explains all observations.
+    test["Existing pytest test"] --> app["Run the application"]
+    app --> trace["Record the initial state and each step"]
+    trace --> check{"Can TLC match the whole trace?"}
+    model["TLA+ model and contract"] --> check
+    check -->|Yes| pass["Matching execution"]
+    check -->|No| fail["First unmatched observation"]
+    check -->|Tool error| error["No reliable verdict"]

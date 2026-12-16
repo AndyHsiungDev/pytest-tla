@@ -1,0 +1,45 @@
+name: Trace regression
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    env:
+      BASE: ${{ github.event.pull_request.base.sha }}
+      JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -Xmx512m
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build and validate distributions
+        run: |
+          python -m pip install build twine
+          python -m build
+          python -m twine check --strict dist/*
+      - name: Install the wheel with example dependencies
+        run: |
+          wheel=$(echo dist/*.whl)
+          python -m pip install "${wheel}[examples,generation]"
+      - name: Verify TLC binary
+        run: |
+          curl -fsSL https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar -o "$RUNNER_TEMP/tla2tools.jar"
+          echo "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88  $RUNNER_TEMP/tla2tools.jar" | sha256sum -c -
+          echo "TLA2TOOLS_JAR=$RUNNER_TEMP/tla2tools.jar" >> "$GITHUB_ENV"
+      - run: python -m pytest -q -W error --tla-base "$BASE" --tla-report impact.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trace-evidence
+          path: |
+            impact.json
+            examples/replay.json
+          if-no-files-found: error

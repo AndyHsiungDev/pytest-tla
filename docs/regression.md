@@ -1,0 +1,246 @@
+# Running regression checks on a change
+
+Start with the [quickstart](../README.md#quickstart). Install `.[examples,generation]`
+for the full suite. Keep application data out of snapshots. Reports contain
+the actual projected values and may become CI artifacts.
+
+## Observe transaction boundaries
+
+Compare [Django](../examples/test_django_recovery.py) and
+[FastAPI](../examples/test_fastapi_recovery.py) against [Recovery](../examples/Recovery.tla).
+Place `with tla.transaction(snapshot)` **outside** the transaction so its exit
+runs after commit or rollback, including an exception or cancellation. Inside,
+explicitly sample remote acceptance while another connection still sees no
+write. Join the callback before returning. A duplicate callback must leave a
+single durable decision. Both adapters use a fresh file per case. The remote
+service is controlled in process.
+
+## Competing withdrawals
+
+Two clients each request 7 from a shared balance of 10. The
+[SQLite driver](../examples/withdrawals.py) uses one connection per client
+and a third for observing committed state. The test controls the order of
+reads and settlements without relying on thread timing. The
+[model](../examples/Withdrawals.tla) tracks both request IDs, the latest
+event and the balance.
+
+| Order | Healthy final balance | Using the earlier quote |
+| --- | --- | --- |
+| One request settles before the other reads, two schedules | 3 | 3 |
+| Both requests read 10 before either settles, four schedules | 3 | −4 |
+
+The healthy debit checks funds at update time. The fault predicate requires
+two paid requests and the overdrawn balance at observation 5.
+
+```sh
+python -m pytest -q examples/test_withdrawals.py --tla-report=withdrawals.json
+```
+
+```python
+import json
+from pathlib import Path
+from examples.test_withdrawals import MODEL
+from pytest_tla.coverage import explore
+
+run = json.loads(Path("withdrawals.json").read_text())
+inventory = explore(MODEL, steps=4)
+report = inventory.report_evidence(run)
+assert len(report["schedules"]["observed"]) == 6
+assert len(report["excluded"]) == 4
+
+for node, history in run["evidence"].items():
+    if history["fault"]:
+        continue
+    checkpoints = [r for r in history["rows"] if not r["event"].startswith("Read")]
+    matches = inventory.checkpoints(
+        checkpoints, internal_actions=("ReadA", "ReadB"), max_internal_steps=2
+    )
+    assert any("-".join(path.actions) in node for path in matches)
+```
+
+Use `Inventory.checkpoints` for offline matching on a complete finite
+inventory. Each gap consumes up to the declared number of internal actions
+and exactly one visible action. The inventory's total step bound also
+applies. The result contains all compatible path prefixes. For example,
+the first settlement can show that both clients read the balance while
+leaving their read order unknown. Keep the alternatives when interpreting
+coverage. The ordinary pytest contract continues to require every step.
+
+Use `stutter_at=(3,)` to declare that the third sample repeats the second
+without advancing the model. A change there fails. A stutter cannot replace
+a required settlement or supply the only step. Check the expected final
+event in the application test because a matching prefix alone can stop
+early. See the [negative controls](../tests/test_checkpoints.py).
+
+## Check the test itself
+
+[The audit](../tests/test_mutations.py) calls
+`audit_mutations(contract, scenario, invariant, mutant, run)` once per input.
+Use a single invariant, a mutated copy with the same module name, and a
+driver that creates fresh state for `run(None)` and each `run(fault_name)`.
+Keep the invariant definition fixed when mutating behavior. Ordinary TLC
+checks the healthy model and the mutant. Use transition mutants with a
+normal TLC 1.7.4 counterexample starting from a valid initial state. The Python and observer layers use
+the original contract and declared predicates. Inspect every returned record
+for `survived`. Raise on survivors in a mandatory audit. Tool failures, invalid
+evidence and wrong observation numbers interrupt the audit.
+
+## Count schedules and save a replay
+
+Run from the checkout with the plugin installed.
+
+```python
+from examples.delivery import DELIVERY, Driver
+from pytest_tla.coverage import explore
+from pytest_tla.replay import Case, replay, schedules
+
+inventory = explore(DELIVERY, steps=2)
+traces = {
+    " ".join(order): replay(DELIVERY, Driver, Case(order, 7))
+    for order in schedules(inventory)
+}
+report = inventory.report(traces)
+assert len(report["schedules"]["observed"]) == 2
+```
+
+## Count verified histories from pytest
+
+Run this example from the checkout root. It exercises one healthy control,
+one implementation fault and one observer fault.
+
+```sh
+.venv/bin/pytest -q examples/test_decision_audit.py --tla-report=run.json
+```
+
+```python
+import json
+from pathlib import Path
+
+from examples.test_decision_audit import approval
+from pytest_tla.coverage import explore
+
+run = json.loads(Path("run.json").read_text())
+coverage = explore(approval, steps=1).report_evidence(run)
+assert coverage["schedules"]["observed"] == {
+    "Approve": ["examples/test_decision_audit.py::test_approve[control]"]
+}
+assert len(coverage["excluded"]) == 2
+```
+
+Pass the complete decoded report to `report_evidence`. A failed run or
+missing report envelope raises `ValueError`. Each eligible control must
+match the inventory's relative model path, SHA-256 of the model bytes,
+local imports, ordered fields and invariants. Only matching healthy rows
+go through the usual bounded path checks. A stale model can have identical
+observations and still leave a missing schedule. Inspect `excluded` for the
+reason each node was skipped, including fault runs and older records that
+lack provenance. Regenerate those records using the current plugin.
+
+The model path is relative to the directory where you invoked pytest.
+When reading a report from another working directory, use
+`explore(approval, steps=1, root=checkout)` with the corresponding checkout
+root. The import hashes cover sibling `.tla` files TLC reports loading.
+Keep the checker version fixed. The hashes do not identify the JVM, bundled
+standard modules, application code or the implementation of a Python observer.
+Treat reports as trusted test artifacts. A digest detects model drift but
+cannot authenticate an edited report.
+
+For fresh traces from your own driver use `report(traces)` with node IDs as
+keys. This path checks the rows directly and has no recorded provenance.
+
+The
+[report tests](../tests/test_coverage.py) show guard and activation predicates,
+required targets and mutation records. Name each guard outcome you want to
+count. Use predicates on the full model state for guards and full paths for
+activations. A target earns credit only if it occurs in every matching path.
+A missing target has a known path but no witness. An unreachable target is
+absent under the specified bound. A capped path search leaves unresolved targets.
+
+The inventory enumerates maximal paths up to `steps`, including earlier dead
+ends. Short histories are checked against every compatible prefix. Only a
+complete path can earn a schedule or whole-path activation. Missing guard
+or activation predicates are unresolved. It requires a **finite** complete TLC graph first. Steps limit Python
+path expansion, independent of the TLC timeout. Use simple models with
+scalar fields, unparameterized named actions, distinct labelled edges and
+no symmetry reductions. Before exploring paths, the TLC adapter checks
+the graph against the search counts and verifies that every edge connects
+two declared states. Incomplete graphs, unsupported DOT syntax and checker
+failures raise `ToolError`. Treat that run as unresolved. The graph format
+is specific to TLC 1.7.4.
+
+Use `Case.load(Path("examples/replay.json"))` for the saved input. A driver
+factory must reset state. Each `execute(action, payload)` returns exactly
+`True` after its synchronization point. Returning false raises `SchedulingError`.
+TLC checks the observed result even if the driver raced and produced another
+legal order. Attribute coverage to the observed history. See the
+[shrinking example](../tests/test_replay.py) for a fixed causal order and a
+scalar payload shared by the commands.
+
+## Check generated examples
+
+Install the generation extra and run the [Delivery example](../examples/test_generated_delivery.py).
+
+```sh
+python -m pytest -q examples/test_generated_delivery.py --tla-report=generated.json
+```
+
+Combine `@pytest.mark.tla(contract)` with Hypothesis `@given` on a
+synchronous test. Create fresh application state and attach watches inside
+the body for **every** example. The plugin gives each invocation its own
+rows, writers and patches, including during shrinking. It checks the trace
+before returning to Hypothesis. A mismatch can therefore shrink to a concrete
+input. Keep the minimized case for deterministic [replay](../examples/replay.json).
+
+Set `deadline=None` because each example starts TLC. The example suppresses
+`HealthCheck.function_scoped_fixture` specifically for `tla`. Pytest still
+creates other function-scoped fixtures only once per test. Use factories
+or context managers inside the body to reset storage and other resources.
+When an assumption discards an input, the recorder restores its watches
+and drops its observations and writer paths before the next example.
+
+For fault challenges, use the same examples for the control and every
+fault. Explicit `@example` cases with `phases=[Phase.explicit]` give
+reproducible pairings. The plugin compares the generated arguments and
+their multiplicities in memory. Use scalar values, lists, tuples or
+dictionaries for paired inputs. Different draws or filters can fail this
+gate even when both pytest calls pass individually.
+
+In the JSON report, `evidence[node]["examples"]` contains each verified
+history in execution order. A failing call exports none. Coverage labels
+each witness with a one-based `::example[n]` suffix. These indices are local
+to one run. Keep the pytest node ID in the PR inventory. The PR gate checks
+every example under that node. Ordinary tests retain their single record.
+
+## Require evidence on a pull request
+
+The [sample inventory](../pytest-tla.toml) protects the approval example's
+`decision` attribute. Replace its paths, scenario and exact parametrized node IDs
+with your own. `steps` is the minimum number of transitions. List known writer
+files and call `tla.writer("relative/path.py")` at writes. A required writer
+must appear in a healthy binding. This is explicit instrumentation.
+
+```sh
+.venv/bin/pytest -q -W error --tla-base origin/main --tla-report impact.json
+```
+
+The PR check compares each required record against model bytes from the Git head.
+A mismatched control cannot satisfy a required writer. The versioned inventory
+still determines which tests must run, even when a binding was deleted.
+
+Run from the root of a clean Git checkout. Use `--tla-report=/absolute/path`
+for reports elsewhere to avoid influencing pytest's configuration discovery. The [workflow](../.github/workflows/regression.yml)
+uses the PR base SHA and the checked-out merge commit. Inspect `exitstatus` as
+well as `decision`. The gate compares committed trees and checks the current
+test results. Every non-documentation change widens the required set to all
+registered bindings. Unrelated Markdown and reStructuredText changes have no
+required selection. CI still runs the tests. A missing inventory, lost test,
+changed existing profile or model, or unknown writer requires review and exits
+unsuccessfully. For an intentional change review the new profile independently
+and establish a new approved baseline before relying on it.
+
+The AST scan looks for attribute and subscript assignments and common ORM writes
+in unregistered Python files. The unit of registration is a file. New branches
+within one file, aliases, dynamic keyword arguments, raw SQL, database triggers
+and external writers can evade it. Use independent review for those paths and
+protect the workflow and inventory in repository settings. A PR can change
+its own tests. This check alone cannot establish that every writer was exercised.

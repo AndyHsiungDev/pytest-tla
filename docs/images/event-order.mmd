@@ -1,0 +1,8 @@
+flowchart LR
+    accTitle: Two schedules for one decision
+    accDescr: Either event can go first. Both healthy paths merge after one write. A faulty retry after a callback writes twice.
+    S["Start<br/>0 writes"] -->|Callback| C["Callback handled<br/>1 write"]
+    S -->|Retry| R["Retry handled<br/>1 write"]
+    C -->|Retry| B["Both handled<br/>1 write"]
+    R -->|Callback| B
+    C -.->|Faulty retry| X["Rejected<br/>2 writes"]

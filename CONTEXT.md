@@ -1,0 +1,35 @@
+# Trace verification
+
+A Python test observes application behavior. A TLA+ model describes the
+histories that are allowed.
+
+## Language
+
+**Model revision**
+The exact contents of a model and the local modules it imports. Two revisions
+can permit the same observed history.
+
+**Projection**
+The ordered model fields chosen to represent application state. Different
+model states can have the same projection.
+
+**Trace**
+An ordered history of projected observations from one execution, beginning
+with its initial state.
+
+**Control**
+An execution without an injected fault whose trace matches the model and
+satisfies any declared scenario.
+
+**Fault challenge**
+An execution that deliberately introduces a particular defect. A successful
+challenge shows that the check detects that defect at the expected observation.
+
+**Evidence**
+A verified trace together with its test identity, model revision, projection,
+required invariants and classification as a control or fault challenge.
+_Avoid_ bare rows as a synonym for evidence.
+
+**Coverage witness**
+A matching control that demonstrates a target in every compatible model path.
+A target present in only some of those paths remains possible.

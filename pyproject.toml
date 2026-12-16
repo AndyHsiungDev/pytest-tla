@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytest-tla"
+version = "0.1.0"
+description = "Check observed pytest traces against TLA+ models with TLC"
+requires-python = ">=3.11"
+dependencies = ["pytest>=8"]
+license = "MIT"
+readme = "README.md"
+authors = [{ name = "Andy Hsiung" }]
+keywords = ["pytest", "tla+", "tlc", "formal-verification", "model-checking", "trace-validation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Pytest",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://github.com/AndyHsiungDev/pytest-tla"
+Documentation = "https://github.com/AndyHsiungDev/pytest-tla/tree/main/docs"
+Examples = "https://github.com/AndyHsiungDev/pytest-tla/tree/main/examples"
+Contributing = "https://github.com/AndyHsiungDev/pytest-tla/blob/main/CONTRIBUTING.md"
+Source = "https://github.com/AndyHsiungDev/pytest-tla"
+Issues = "https://github.com/AndyHsiungDev/pytest-tla/issues"
+
+[project.entry-points.pytest11]
+pytest_tla = "pytest_tla.plugin"
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "examples"]
+
+[project.optional-dependencies]
+examples = ["django>=5.2", "fastapi", "httpx", "anyio>=4", "aiosqlite>=0.20"]
+generation = ["hypothesis>=6"]
+comparison = ["z3-solver"]
