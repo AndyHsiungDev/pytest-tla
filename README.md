@@ -1,15 +1,21 @@
 # pytest-tla
 
 Lightweight formal verification for pytest. Check whether a test's **observed
-behavior is allowed by a TLA+ model**. Start with one fixture and one marked
-test. The plugin depends only on pytest and runs the TLC model checker through Java.
+behavior is allowed by a TLA+ model**. The plugin depends only on pytest and runs
+the [TLC model checker](https://github.com/tlaplus/tlaplus) (Java dependency).
 
-Suppose an approval endpoint returns success but never saves the decision.
-An assertion on the response still passes. With pytest-tla, a fixture also
-observes the stored decision. If the model requires a decision for every
-approval, pytest reports the first observation it cannot explain.
+A newly introduced API endpoint returns success even though it updates the
+database record incorrectly. A test case that asserts on the response alone
+would still pass. Business logic layers are altered at a faster pace than
+business logic merges can happen via technical refactors. Agents work around
+the application layer and tests to accommodate business logic changes, and you
+need to maintain the intended state machine and business logic models to stay sane.
 
-[Documentation](https://github.com/AndyHsiungDev/pytest-tla/blob/main/docs/index.md) · [Runnable examples](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/README.md)
+For an approval endpoint, a pytest-tla fixture can also observe the stored
+decision. If the model requires a decision for every approval, pytest reports
+the first observation it cannot explain.
+
+[Documentation](https://pytest-tla.readthedocs.io/en/latest/) · [Runnable examples](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/README.md)
 
 ## Install
 
@@ -24,17 +30,17 @@ python -m pip install .
 
 ## Quickstart
 
-Follow the [two-file approval example](https://github.com/AndyHsiungDev/pytest-tla/blob/main/docs/quickstart.md) to write a TLA+
+Follow the [two-file approval example](https://pytest-tla.readthedocs.io/en/latest/quickstart/) to write a TLA+
 model and check an observed pytest trace. The guide also shows how to apply
 the same model to plain Python, Django, and FastAPI.
 
-See the [regression workflow](https://github.com/AndyHsiungDev/pytest-tla/blob/main/docs/regression.md) for coverage, replay, and PR checks.
+See the [regression workflow](https://pytest-tla.readthedocs.io/en/latest/regression/) for coverage, replay, and PR checks.
 
 ## Limitations
 
 A passing trace means one model path explains the recorded observations.
 Untested inputs, other schedules, and unobserved effects are outside that result.
-See [runtime semantics and limitations](https://github.com/AndyHsiungDev/pytest-tla/blob/main/docs/runtime.md) for details.
+See [runtime semantics and limitations](https://pytest-tla.readthedocs.io/en/latest/runtime/) for details.
 
 ## Contributions
 

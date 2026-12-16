@@ -30,7 +30,7 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://github.com/AndyHsiungDev/pytest-tla"
-Documentation = "https://github.com/AndyHsiungDev/pytest-tla/tree/main/docs"
+Documentation = "https://pytest-tla.readthedocs.io/en/latest/"
 Examples = "https://github.com/AndyHsiungDev/pytest-tla/tree/main/examples"
 Contributing = "https://github.com/AndyHsiungDev/pytest-tla/blob/main/CONTRIBUTING.md"
 Source = "https://github.com/AndyHsiungDev/pytest-tla"
