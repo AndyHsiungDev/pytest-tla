@@ -27,6 +27,16 @@ The [example guide](examples/README.md) explains the framework fixtures.
 For a checker failure, start with the [verdict guide](docs/runtime.md).
 See the [implementation plan](docs/implementation-plan.md) for design context.
 
+## Preview the documentation
+
+From the repository root in your virtual environment, run
+
+```sh
+python -m pip install -r docs/requirements.txt
+python -m mkdocs build --strict
+python -m mkdocs serve
+```
+
 ## Submit a pull request
 
 1. Work on a branch. Describe the behavior or documentation gap you want to address.
@@ -51,4 +61,4 @@ python -m twine check --strict dist/*
 
 The source archive includes the examples. The wheel installs the plugin.
 To smoke-test discovery, install the wheel in a fresh virtual environment
-and run the two-file [quickstart](README.md#quickstart) outside the checkout.
+and run the two-file [quickstart](docs/quickstart.md#run-your-first-trace-check) outside the checkout.

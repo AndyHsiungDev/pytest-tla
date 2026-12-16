@@ -57,7 +57,7 @@ The new writer should trigger a separate review of state ownership.
    invariants, interleavings, faults and killed mutants separately. Use reachable
    obligations under declared bounds. Report ambiguous actions as possible,
    never as witnessed solely because TLC chose one explanation. See the
-   [coverage checks](../tests/test_coverage.py) and [mutation audit](../tests/test_mutations.py).
+   [coverage checks](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_coverage.py) and [mutation audit](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_mutations.py).
 2. **Generation and replay.** Translate a model witness into concrete commands.
    Use Hypothesis for data, retries, schedules and shrinking. Reset application
    state and the trace for every generated example. Persist minimized failures
@@ -71,7 +71,7 @@ The new writer should trigger a separate review of state ownership.
    [competing withdrawals](regression.md#competing-withdrawals).
 4. **Change analysis.** Compare the writer inventory at base and head. Prove
    the review catches a new bypassing writer in a previously unseen file.
-   The [Git fixtures](../tests/test_impact.py) include that change.
+   The [Git fixtures](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_impact.py) include that change.
 5. **Scale.** Measure JVM startup, model search and instrumentation separately.
    Evaluate batching or a long-lived TLC process against isolated runs using
    the same valid and invalid corpus. The [timing comparison](bounded-search.md#timing-isolated-and-batched-checks)

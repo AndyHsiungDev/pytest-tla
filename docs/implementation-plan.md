@@ -70,9 +70,9 @@ baseline. The checklist below tracks subsequent verification.
 - [x] **Gate D.** Match 80/80 classifications and first divergence positions. Reject inconsistent histories and fail closed on checker errors.
 - [x] Recheck prior gates and the library suite. Record revision, model, bounds, commands, results and unresolved findings before advancing.
 
-**Evidence**  [Execution plan](superpowers/plans/2026-12-14-trace-verification.md). Baseline on 2026-12-14 passed 42 tests. TLC checked two approval states.
+**Evidence**  [Execution plan](https://github.com/AndyHsiungDev/pytest-tla/blob/main/docs/superpowers/plans/2026-12-14-trace-verification.md). Baseline on 2026-12-14 passed 42 tests. TLC checked two approval states.
 
-The [delivery corpus](../tests/test_delivery.py) uses `S` for start, `C` and
+The [delivery corpus](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_delivery.py) uses `S` for start, `C` and
 `R` for the first event, and `B` for both. The legal sequences are `SC`,
 `SR`, `SCB` and `SRB`. Of 80 sequences, 60 fail at sample 1, 10 at sample 2
 and 6 at sample 3. Deliberately disallowing retry after callback rejected
@@ -96,7 +96,7 @@ phase 1 checks remain unresolved.
 (cd examples && java -cp "$TLA2TOOLS_JAR" tlc2.TLC -config Delivery.cfg Delivery)
 ```
 
-**Existing evidence.** [Contract tests](../tests/test_contract.py) cover
+**Existing evidence.** [Contract tests](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_contract.py) cover
 initial and successor mismatches, hidden choices across a history, required
 predicates, incomplete samples and an unavailable checker.
 
@@ -120,7 +120,7 @@ no consistent full history must fail.
 
 Local runs on 2026-12-15 used Python 3.15.2, pytest 9.2.0, Java 25,
 TLC 1.7.4 and the phase 1 JVM settings. Each phase started with the previous
-green suite. See [the task plan](superpowers/plans/2026-12-15-regression-workflow.md)
+green suite. See [the task plan](https://github.com/AndyHsiungDev/pytest-tla/blob/main/docs/superpowers/plans/2026-12-15-regression-workflow.md)
 for targeted commands. Use `uv pip install -e '.[examples,generation]'` with
 the dependencies at the revision you are checking. The suite at each
 revision used the following commands, with the second command replacing the
@@ -148,9 +148,9 @@ Read the [scope and blind spots](regression.md) before enabling enforcement.
 - [x] **Gate D.** Independent reads show durable state and exactly one repair. No test leaks observation state.
 - [x] Recheck prior gates and the library suite. Record revision, model, bounds, commands, results and unresolved findings before advancing.
 
-**Evidence**  At `54ec8a1` all 138 tests passed. Recovery has six reachable states. The independent reader saw 0, 0, 0, 1, 1 durable decisions and the dropped write failed at observation 4. See [Django recovery](../examples/test_django_recovery.py).
+**Evidence**  At `54ec8a1` all 138 tests passed. Recovery has six reachable states. The independent reader saw 0, 0, 0, 1, 1 durable decisions and the dropped write failed at observation 4. See [Django recovery](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/test_django_recovery.py).
 
-**Existing evidence.** The [Django example](../examples/test_django.py) reads
+**Existing evidence.** The [Django example](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/test_django.py) reads
 a fresh SQLite row following a method return. The plugin observes sync and
 async calls. Durability and callback recovery need separate evidence.
 
@@ -181,7 +181,7 @@ when the HTTP or business assertion passes.
 - [x] **Gate D.** TLC names the broken rule. Python rejects the intended observation. Missing fields and unrelated errors earn no credit.
 - [x] Recheck prior gates and the library suite. Record revision, model, bounds, commands, results and unresolved findings before advancing.
 
-**Evidence**  At `89eeb49` all 141 tests passed. The approval mutant violated `DecisionRecorded`. Both trace challenges failed at observation 2. The unchanged model and unmodified driver survived. See [audit controls](../tests/test_mutations.py).
+**Evidence**  At `89eeb49` all 141 tests passed. The approval mutant violated `DecisionRecorded`. Both trace challenges failed at observation 2. The unchanged model and unmodified driver survived. See [audit controls](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_mutations.py).
 
 **Existing evidence.** [Scenario and fault obligations](obligations.md)
 exercise a dropped write and a faulty observer with a healthy control.
@@ -213,7 +213,7 @@ credit. Preserve surviving mutants for review.
 - [x] **Gate D.** One order reports 1/2. Ambiguity earns no definite credit. Capped searches remain unresolved. Account for every required target.
 - [x] Recheck prior gates and the library suite. Record revision, model, bounds, commands, results and unresolved findings before advancing.
 
-**Evidence**  At `2cd2ac7` all 144 tests passed. Two steps reached four states, four transitions and two schedules. Hiding the event identity removed definite order credit. A cap of one path left unresolved targets. See [coverage checks](../tests/test_coverage.py).
+**Evidence**  At `2cd2ac7` all 144 tests passed. Two steps reached four states, four transitions and two schedules. Hiding the event identity removed definite order credit. A cap of one path left unresolved targets. See [coverage checks](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_coverage.py).
 
 **Tests first.** Use the [two-order example](bounded-search.md) as a golden
 case. Four reachable states and two complete schedules are distinct targets.
@@ -276,7 +276,7 @@ unsupported actions, incomplete searches or unsuccessful scheduling.
 - [x] **Gate D.** Every prepared diff gets the expected decision. Fail on a lost last binding or empty impacted selection. Flag new writers.
 - [x] Recheck prior gates and the library suite. Record revision, model, bounds, commands, results and unresolved findings before advancing.
 
-**Evidence**  At `3dd9dda` all 158 tests passed with the PR gate enabled. The three approval bindings supplied evidence and no gaps remained. The [fixture repository](../tests/test_impact.py) caught a new bulk writer, a missing binding, a weakened step bound and a missing writer witness.
+**Evidence**  At `3dd9dda` all 158 tests passed with the PR gate enabled. The three approval bindings supplied evidence and no gaps remained. The [fixture repository](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_impact.py) caught a new bulk writer, a missing binding, a weakened step bound and a missing writer witness.
 
 **Tests first.** Build a fixture repository with a known writer. Prepare
 diffs that edit it, add an unregistered bulk update elsewhere, delete the
@@ -306,9 +306,9 @@ Document blind spots such as dynamic SQL and external writers.
 - [x] **Gate D.** Both frameworks agree on every shared verdict and detect the same fault. A clean wheel install runs plain Python tests without framework extras.
 - [x] Recheck prior gates and the library suite. Record revision, model, bounds, commands, results and unresolved findings before advancing.
 
-**Evidence**  At `7f774f1` all 162 tests passed with the PR gate enabled. Both frameworks agreed on commit, rollback, recovery and duplicate delivery. A dropped write failed at observation 4 in both. See [async recovery](../examples/test_fastapi_recovery.py).
+**Evidence**  At `7f774f1` all 162 tests passed with the PR gate enabled. Both frameworks agreed on commit, rollback, recovery and duplicate delivery. A dropped write failed at observation 4 in both. See [async recovery](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/test_fastapi_recovery.py).
 
-**Existing evidence.** The [FastAPI example](../examples/test_fastapi.py)
+**Existing evidence.** The [FastAPI example](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/test_fastapi.py)
 observes one async request against in-memory state.
 
 **Tests first.** Reuse the Django contract, schedules and normalized expected
@@ -326,7 +326,7 @@ plain Python suite without either optional framework.
 
 ## Final artifact for open source developers
 
-- [x] Publish a [README](../README.md) diagram tracing an application test through the recorder, TLC and pytest verdict.
+- [x] Publish a [diagram](index.md#how-it-works) tracing an application test through the recorder, TLC and pytest verdict.
 - [x] Show how callback-first and retry-first reach the same state and expose different failures.
 - [x] Provide a text explanation, reproducible quickstart, expected failure and links to working examples.
 - [x] Verify both diagrams and local links. Run the documented checks and record the evidence.
@@ -367,30 +367,30 @@ python -m pytest -q -W error --tb=short --tla-base 5933afe --tla-report=impact.j
 ## After the seven phases
 
 The original gates are complete for the documented examples. The
-[TLC verdict review](superpowers/plans/2026-12-15-tlc-verdict-integrity.md)
+[TLC verdict review](https://github.com/AndyHsiungDev/pytest-tla/blob/main/docs/superpowers/plans/2026-12-15-tlc-verdict-integrity.md)
 adds regression checks for incomplete output, repeated initial choices
 and contradictory evidence.
 
-[Evidence provenance](superpowers/plans/2026-12-15-evidence-provenance.md)
+[Evidence provenance](https://github.com/AndyHsiungDev/pytest-tla/blob/main/docs/superpowers/plans/2026-12-15-evidence-provenance.md)
 now links each exported history to the checked model bytes, local imports
 and ordered projection. The [walkthrough](regression.md#count-verified-histories-from-pytest)
 shows how to count healthy controls from a pytest report. The
-[regression tests](../tests/test_provenance.py) exercise identical rows from
+[regression tests](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_provenance.py) exercise identical rows from
 two model revisions. Only the matching control earns credit. The
-[PR tests](../tests/test_impact.py) independently check Git head contents
+[PR tests](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_impact.py) independently check Git head contents
 and keep the deletion and required writer checks.
 
-[Scenario obligations](superpowers/plans/2026-12-15-scenario-obligations.md)
+[Scenario obligations](https://github.com/AndyHsiungDev/pytest-tla/blob/main/docs/superpowers/plans/2026-12-15-scenario-obligations.md)
 now pair each control and its faults before pytest filters the inputs.
 Verification, the terminal summary and the session gate use the same cases.
-The [selection tests](../tests/test_obligations.py) cover equal parameter
+The [selection tests](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_obligations.py) cover equal parameter
 values and partially selected groups. The independent Git inventory still
 detects deleted bindings.
 
 ## Roadmap extensions
 
 All three extensions passed the verification sequence above. The
-[execution record](superpowers/plans/2026-12-15-roadmap-exits.md) contains
+[execution record](https://github.com/AndyHsiungDev/pytest-tla/blob/main/docs/superpowers/plans/2026-12-15-roadmap-exits.md) contains
 the independent expectations, failures before implementation, environment,
 commands and exit results.
 

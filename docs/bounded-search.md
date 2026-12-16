@@ -79,15 +79,7 @@ A finite state graph with cycles can have infinitely many walks.
 One callback and one retry each process the same decision once. Either event
 can arrive first. Both legal orders end with a single write.
 
-```text
-                  callback                retry
-              +------------> {C}, 1 -------------+
-              |                                  |
-            {}, 0                            {C,R}, 1
-              |                                  |
-              +------------> {R}, 1 -------------+
-                    retry                callback
-```
+![Two schedules for one decision. Either event can go first. Both healthy paths merge after one write. A faulty retry after a callback writes twice.](images/event-order.png)
 
 On 2026-12-13, TLC generated five states counting the repeated destination
 and found four distinct states. A separate Z3 check enumerated four full
@@ -106,6 +98,12 @@ Keep both healthy schedules. Attach the duplicate-write fault obligation to
 the callback-first scenario only. The reverse order is a useful control.
 The [current obligation gate](obligations.md) requires every declared fault
 on every selected input of its scenario.
+
+The [delivery model](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/Delivery.tla) has four reachable states.
+The [reference tests](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_delivery.py) check every sequence of two
+or three snapshots drawn from those states. Four of the 80 sequences are
+legal. The two-write outcome comes from a separate injected
+defect outside that four-state set.
 
 ### Reproduce outside the package
 
@@ -228,7 +226,7 @@ or cost under the same limits. Apalache was researched, not run in this experime
 
 Use the repository root, `TLA2TOOLS_JAR` and Java from the quickstart. Put
 Apalache 0.63.0's `apalache-mc` on `PATH`. The comparison uses the typed
-[Delivery model](../examples/Delivery.tla), two actions and two steps.
+[Delivery model](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/Delivery.tla), two actions and two steps.
 
 ```sh
 uv pip install -e '.[generation,comparison]'
@@ -236,7 +234,7 @@ uv pip install -e '.[generation,comparison]'
 .venv/bin/pytest -q tests/test_replay.py
 ```
 
-On 2026-12-15 the [comparison](../examples/compare.py) measured the following
+On 2026-12-15 the [comparison](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/compare.py) measured the following
 local generation wall times, in seconds. The timer excludes imports and replay.
 It includes the subprocess startup for TLC and Apalache. These are single
 runs on a tiny example. They give no scaling or memory-cost estimate.
@@ -256,14 +254,14 @@ candidate orders. It does not translate arbitrary TLA+ specifications.
 
 Each generator had to agree with the two permutations. Both controls passed
 and only the callback-first mutant failed. Hypothesis 6.174.0 reduced its
-payload to 7. [The replay corpus](../examples/replay.json) stores that case.
+payload to 7. [The replay corpus](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/replay.json) stores that case.
 Keep symbolic generation optional until it helps with a larger coverage gap.
 
 ## Timing isolated and batched checks
 
-Run the [benchmark](../examples/benchmark.py) from the checkout with the
+Run the [benchmark](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/benchmark.py) from the checkout with the
 same Java and TLC setup as the tests. It takes 81 JVM launches. The
-[tests](../tests/test_benchmark.py) also include a smaller timing check
+[tests](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_benchmark.py) also include a smaller timing check
 and a deliberately broken retry transition.
 
 ```sh

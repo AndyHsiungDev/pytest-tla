@@ -7,8 +7,8 @@ the test must catch.
 
 ## Attach a scenario
 
-This example uses the [approval model](../examples/Approval.tla). The
-[complete pytest example](../examples/test_decision_audit.py) also challenges
+This example uses the [approval model](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/Approval.tla). The
+[complete pytest example](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/test_decision_audit.py) also challenges
 the observer.
 
 ```python
@@ -111,7 +111,7 @@ depend on their execution order.
 - Selecting a control or any of its faults requires the whole group for
   that input. Selecting just `-k drop_write` fails the gate. Selecting one
   input with its control and every fault satisfies that input's obligations.
-  The [selection tests](../tests/test_obligations.py) exercise both keyword
+  The [selection tests](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_obligations.py) exercise both keyword
   filtering and selection by node ID.
 - The terminal summary names the pytest node for each passing, skipped or
   deselected case in a required group. Check the process exit code

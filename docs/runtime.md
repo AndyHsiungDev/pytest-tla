@@ -9,7 +9,7 @@ Given samples `o[1] ... o[n]`, TLC must find states `s[1] ... s[n]` where
 Consider a model that chooses a bit at startup, hides it for one step, then
 reveals it again. The visible sequences `0, 2, 0` and `1, 2, 1` are legal.
 Both adjacent pairs of `0, 2, 1` appear somewhere, but no single choice of the
-bit explains the history. The [hidden-choice test](../tests/test_contract.py)
+bit explains the history. The [hidden-choice test](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_contract.py)
 requires rejection at sample 3.
 
 ## How TLC is used
@@ -30,7 +30,7 @@ verdict raises `ToolError`.
 
 A missing field in a supplied snapshot gives a validation error. Losing an
 entire snapshot may be indistinguishable from an illegal jump. In the
-[delivery corpus](../tests/test_delivery.py), jumping from start straight
+[delivery corpus](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_delivery.py), jumping from start straight
 to both events handled is rejected at sample 2. No checkpoint identity or
 timestamp is available to tell us why the intermediate state is missing.
 
@@ -51,6 +51,16 @@ model. For the included example, from the repository root, run
 ```sh
 (cd examples && java -cp "$TLA2TOOLS_JAR" tlc2.TLC -config Approval.cfg Approval)
 ```
+
+## Limitations
+
+A passing trace establishes that one model path
+explains the observations. It cannot prove correctness for untested inputs,
+other schedules, hidden side effects or eventual progress. An incomplete
+model or an observer that misses a write can hide a defect.
+
+Each trace starts a JVM. Large searches and generated cases can slow a suite.
+A timeout or unexpected TLC output raises `ToolError` and leaves the trace unresolved.
 
 ## Supported input
 
