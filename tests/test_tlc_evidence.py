@@ -5,9 +5,9 @@ from pathlib import Path
 import pytest
 
 from examples.test_decision_audit import approval
-from pytest_tla import Contract, Fault, Scenario, ToolError, TraceMismatch
-from pytest_tla.coverage import explore
-from pytest_tla.mutations import audit_mutations
+from pytest_tlaplus import Contract, Fault, Scenario, ToolError, TraceMismatch
+from pytest_tlaplus.coverage import explore
+from pytest_tlaplus.mutations import audit_mutations
 from tests.test_delivery import DELIVERY
 
 

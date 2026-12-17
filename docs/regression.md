@@ -19,7 +19,7 @@ the actual projected values and may become CI artifacts.
 ## Verify a regression test
 
 Run `python -m pytest -q examples/test_decision_audit.py` to exercise one
-[approval test](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/test_decision_audit.py) three ways. The healthy
+[approval test](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/examples/test_decision_audit.py) three ways. The healthy
 control must reach approval. Two separate runs suppress the decision write
 and hide the decision from the observer. The original status assertion still
 passes in all three runs.
@@ -39,8 +39,8 @@ for the interface, selection rules and expected failures.
 
 ## Observe transaction boundaries
 
-Compare [Django](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/test_django_recovery.py) and
-[FastAPI](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/test_fastapi_recovery.py) against [Recovery](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/Recovery.tla).
+Compare [Django](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/examples/test_django_recovery.py) and
+[FastAPI](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/examples/test_fastapi_recovery.py) against [Recovery](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/examples/Recovery.tla).
 Place `with tla.transaction(snapshot)` **outside** the transaction so its exit
 runs after commit or rollback, including an exception or cancellation. Inside,
 explicitly sample remote acceptance while another connection still sees no
@@ -51,10 +51,10 @@ service is controlled in process.
 ## Competing withdrawals
 
 Two clients each request 7 from a shared balance of 10. The
-[SQLite driver](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/withdrawals.py) uses one connection per client
+[SQLite driver](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/examples/withdrawals.py) uses one connection per client
 and a third for observing committed state. The test controls the order of
 reads and settlements without relying on thread timing. The
-[model](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/Withdrawals.tla) tracks both request IDs, the latest
+[model](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/examples/Withdrawals.tla) tracks both request IDs, the latest
 event and the balance.
 
 | Order | Healthy final balance | Using the earlier quote |
@@ -73,7 +73,7 @@ python -m pytest -q examples/test_withdrawals.py --tla-report=withdrawals.json
 import json
 from pathlib import Path
 from examples.test_withdrawals import MODEL
-from pytest_tla.coverage import explore
+from pytest_tlaplus.coverage import explore
 
 run = json.loads(Path("withdrawals.json").read_text())
 inventory = explore(MODEL, steps=4)
@@ -103,11 +103,11 @@ Use `stutter_at=(3,)` to declare that the third sample repeats the second
 without advancing the model. A change there fails. A stutter cannot replace
 a required settlement or supply the only step. Check the expected final
 event in the application test because a matching prefix alone can stop
-early. See the [negative controls](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_checkpoints.py).
+early. See the [negative controls](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/tests/test_checkpoints.py).
 
 ## Check the test itself
 
-[The audit](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_mutations.py) calls
+[The audit](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/tests/test_mutations.py) calls
 `audit_mutations(contract, scenario, invariant, mutant, run)` once per input.
 Use a single invariant, a mutated copy with the same module name, and a
 driver that creates fresh state for `run(None)` and each `run(fault_name)`.
@@ -124,8 +124,8 @@ Run from the checkout with the plugin installed.
 
 ```python
 from examples.delivery import DELIVERY, Driver
-from pytest_tla.coverage import explore
-from pytest_tla.replay import Case, replay, schedules
+from pytest_tlaplus.coverage import explore
+from pytest_tlaplus.replay import Case, replay, schedules
 
 inventory = explore(DELIVERY, steps=2)
 traces = {
@@ -150,7 +150,7 @@ import json
 from pathlib import Path
 
 from examples.test_decision_audit import approval
-from pytest_tla.coverage import explore
+from pytest_tlaplus.coverage import explore
 
 run = json.loads(Path("run.json").read_text())
 coverage = explore(approval, steps=1).report_evidence(run)
@@ -182,7 +182,7 @@ For fresh traces from your own driver use `report(traces)` with node IDs as
 keys. This path checks the rows directly and has no recorded provenance.
 
 The
-[report tests](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_coverage.py) show guard and activation predicates,
+[report tests](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/tests/test_coverage.py) show guard and activation predicates,
 required targets and mutation records. Name each guard outcome you want to
 count. Use predicates on the full model state for guards and full paths for
 activations. A target earns credit only if it occurs in every matching path.
@@ -206,12 +206,12 @@ factory must reset state. Each `execute(action, payload)` returns exactly
 `True` after its synchronization point. Returning false raises `SchedulingError`.
 TLC checks the observed result even if the driver raced and produced another
 legal order. Attribute coverage to the observed history. See the
-[shrinking example](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_replay.py) for a fixed causal order and a
+[shrinking example](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/tests/test_replay.py) for a fixed causal order and a
 scalar payload shared by the commands.
 
 ## Check generated examples
 
-Install the generation extra and run the [Delivery example](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/test_generated_delivery.py).
+Install the generation extra and run the [Delivery example](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/examples/test_generated_delivery.py).
 
 ```sh
 python -m pytest -q examples/test_generated_delivery.py --tla-report=generated.json
@@ -222,7 +222,7 @@ synchronous test. Create fresh application state and attach watches inside
 the body for **every** example. The plugin gives each invocation its own
 rows, writers and patches, including during shrinking. It checks the trace
 before returning to Hypothesis. A mismatch can therefore shrink to a concrete
-input. Keep the minimized case for deterministic [replay](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/replay.json).
+input. Keep the minimized case for deterministic [replay](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/examples/replay.json).
 
 Set `deadline=None` because each example starts TLC. The example suppresses
 `HealthCheck.function_scoped_fixture` specifically for `tla`. Pytest still
@@ -246,7 +246,7 @@ every example under that node. Ordinary tests retain their single record.
 
 ## Require evidence on a pull request
 
-The [sample inventory](https://github.com/AndyHsiungDev/pytest-tla/blob/main/pytest-tla.toml) protects the approval example's
+The [sample inventory](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/pytest-tla.toml) protects the approval example's
 `decision` attribute. Replace its paths, scenario and exact parametrized node IDs
 with your own. `steps` is the minimum number of transitions. List known writer
 files and call `tla.writer("relative/path.py")` at writes. A required writer
@@ -261,7 +261,7 @@ A mismatched control cannot satisfy a required writer. The versioned inventory
 still determines which tests must run, even when a binding was deleted.
 
 Run from the root of a clean Git checkout. Use `--tla-report=/absolute/path`
-for reports elsewhere to avoid influencing pytest's configuration discovery. The [workflow](https://github.com/AndyHsiungDev/pytest-tla/blob/main/.github/workflows/regression.yml)
+for reports elsewhere to avoid influencing pytest's configuration discovery. The [workflow](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/.github/workflows/regression.yml)
 uses the PR base SHA and the checked-out merge commit. Inspect `exitstatus` as
 well as `decision`. The gate compares committed trees and checks the current
 test results. Every non-documentation change widens the required set to all
@@ -282,15 +282,15 @@ its own tests. This check alone cannot establish that every writer was exercised
 
 | Goal | Start here |
 | --- | --- |
-| Check durable recovery after rollback or cancellation | [Django](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/test_django_recovery.py) and [FastAPI](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/test_fastapi_recovery.py) share [one model](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/Recovery.tla) |
-| Race two withdrawals against one balance | [Replay the six SQLite schedules](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/test_withdrawals.py) and [check sparse observations](regression.md#competing-withdrawals) |
-| Check whether a test catches a defect | [Pair model, implementation and observer mutations](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_mutations.py) |
+| Check durable recovery after rollback or cancellation | [Django](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/examples/test_django_recovery.py) and [FastAPI](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/examples/test_fastapi_recovery.py) share [one model](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/examples/Recovery.tla) |
+| Race two withdrawals against one balance | [Replay the six SQLite schedules](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/examples/test_withdrawals.py) and [check sparse observations](regression.md#competing-withdrawals) |
+| Check whether a test catches a defect | [Pair model, implementation and observer mutations](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/tests/test_mutations.py) |
 | Check a saved pytest report against a model revision | [Match model hashes and projections before counting coverage](regression.md#count-verified-histories-from-pytest) |
-| Find a missing schedule | [Count bounded TLC paths and ambiguous projections](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_coverage.py) |
-| Reproduce an order-sensitive failure | [Replay saved commands and shrink payloads with Hypothesis](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_replay.py) |
-| Check every Hypothesis example separately | [Generate callback and retry orders](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/test_generated_delivery.py) and [read the report](regression.md#check-generated-examples) |
+| Find a missing schedule | [Count bounded TLC paths and ambiguous projections](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/tests/test_coverage.py) |
+| Reproduce an order-sensitive failure | [Replay saved commands and shrink payloads with Hypothesis](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/tests/test_replay.py) |
+| Check every Hypothesis example separately | [Generate callback and retry orders](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/examples/test_generated_delivery.py) and [read the report](regression.md#check-generated-examples) |
 | Measure the cost of trace verification | [Compare JVM startup, search and recorder costs](bounded-search.md#timing-isolated-and-batched-checks) |
-| Require selected tests and flag new writers on PRs | [Inventory](https://github.com/AndyHsiungDev/pytest-tla/blob/main/pytest-tla.toml) and [GitHub Actions example](https://github.com/AndyHsiungDev/pytest-tla/blob/main/.github/workflows/regression.yml) |
+| Require selected tests and flag new writers on PRs | [Inventory](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/pytest-tla.toml) and [GitHub Actions example](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/.github/workflows/regression.yml) |
 
 The sample inventory protects the approval example. Map your own project's
 writers and bindings before adopting the workflow.
@@ -298,4 +298,4 @@ writers and bindings before adopting the workflow.
 TLC checks every replay. [The solver comparison](bounded-search.md#reproducing-the-comparison)
 uses optional Apalache and Z3 to generate candidate orders. Both found the
 same two orders as direct enumeration. You can replay the
-[saved failure](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/replay.json) without installing either solver.
+[saved failure](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/examples/replay.json) without installing either solver.

@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from pytest_tla import Contract
+from pytest_tlaplus import Contract
 
 approval = Contract(
     Path(__file__).with_name("Approval.tla"),

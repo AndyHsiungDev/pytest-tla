@@ -4,8 +4,8 @@ from enum import IntEnum
 
 import pytest
 
-from pytest_tla import ToolError, TraceMismatch
-from pytest_tla.coverage import explore
+from pytest_tlaplus import ToolError, TraceMismatch
+from pytest_tlaplus.coverage import explore
 from tests.test_delivery import DELIVERY, HISTORIES, LEGAL_PREFIXES, STATES
 
 
@@ -97,7 +97,7 @@ def test_comparison_times_the_same_corpus_and_counts_real_launches():
 
 
 def test_timing_context_is_optional_and_does_not_credit_tool_errors(tmp_path):
-    from pytest_tla.timing import measure_tlc
+    from pytest_tlaplus.timing import measure_tlc
 
     model = tmp_path / "Broken.tla"
     model.write_text("invalid")
@@ -110,7 +110,7 @@ def test_timing_context_is_optional_and_does_not_credit_tool_errors(tmp_path):
 
 
 def test_missing_jvm_metrics_cannot_be_reported_as_zero(monkeypatch):
-    from pytest_tla.timing import measure_tlc
+    from pytest_tlaplus.timing import measure_tlc
 
     monkeypatch.setenv("_JAVA_OPTIONS", "-Xlog:startuptime=off")
     with measure_tlc() as runs, pytest.raises(ToolError, match="timing"):

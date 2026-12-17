@@ -7,8 +7,8 @@ from tempfile import TemporaryDirectory
 
 import z3
 
-from pytest_tla.coverage import explore
-from pytest_tla.replay import Case, replay, schedules
+from pytest_tlaplus.coverage import explore
+from pytest_tlaplus.replay import Case, replay, schedules
 
 from .delivery import DELIVERY, Driver, exposes_duplicate
 

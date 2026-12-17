@@ -76,7 +76,7 @@ def histories(node, record):
 
 def controls(run, profile):
     if not isinstance(run, dict) or not isinstance(run.get("evidence"), dict):
-        raise ValueError("Expected a decoded pytest-tla report with evidence")
+        raise ValueError("Expected a decoded pytest-tlaplus report with evidence")
     if type(run.get("exitstatus")) is not int or run["exitstatus"] != 0:
         raise ValueError("Expected a successful pytest run")
     traces, excluded = {}, {}

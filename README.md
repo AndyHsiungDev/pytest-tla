@@ -1,4 +1,4 @@
-# pytest-tla
+# pytest-tlaplus
 
 Lightweight formal verification for pytest. Check whether a test's **observed
 behavior is allowed by a TLA+ model**. The plugin depends only on pytest and runs
@@ -11,11 +11,11 @@ business logic merges can happen via technical refactors. Agents work around
 the application layer and tests to accommodate business logic changes, and you
 need to maintain the intended state machine and business logic models to stay sane.
 
-For an approval endpoint, a pytest-tla fixture can also observe the stored
+For an approval endpoint, a pytest-tlaplus fixture can also observe the stored
 decision. If the model requires a decision for every approval, pytest reports
 the first observation it cannot explain.
 
-[Documentation](https://pytest-tla.readthedocs.io/en/latest/) · [Runnable examples](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/README.md)
+[Documentation](https://pytest-tla.readthedocs.io/en/latest/) · [Runnable examples](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/examples/README.md)
 
 ## Install
 
@@ -30,6 +30,8 @@ python -m pip install pytest-tlaplus
 
 For a uv-managed project, use `uv add --dev pytest-tlaplus` instead.
 To install directly from a source checkout, run `python -m pip install .` from the repository root.
+
+**Migration from 0.1.1:** Starting with 0.1.2, import from `pytest_tlaplus` instead of `pytest_tla`. The old import namespace is not retained. The distribution name and `pytest-tla.toml` inventory filename are unchanged.
 
 ## Quickstart
 
@@ -48,6 +50,6 @@ See [runtime semantics and limitations](https://pytest-tla.readthedocs.io/en/lat
 ## Contributions
 
 Bug reports, small reproductions, documentation fixes and examples using
-other storage backends are welcome. See [CONTRIBUTING.md](https://github.com/AndyHsiungDev/pytest-tla/blob/main/CONTRIBUTING.md)
+other storage backends are welcome. See [CONTRIBUTING.md](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/CONTRIBUTING.md)
 for local setup, test commands and pull request guidance. Released under the
-[MIT license](https://github.com/AndyHsiungDev/pytest-tla/blob/main/LICENSE).
+[MIT license](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/LICENSE).

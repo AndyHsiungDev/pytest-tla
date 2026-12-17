@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from pytest_tla import Contract, Fault, Scenario, ToolError, TraceMismatch
+from pytest_tlaplus import Contract, Fault, Scenario, ToolError, TraceMismatch
 
 APPROVAL = Path(__file__).parents[1] / "examples" / "Approval.tla"
 PENDING = {"status": "pending", "decided": False}

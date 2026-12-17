@@ -3,8 +3,8 @@ import subprocess
 import pytest
 
 from examples.test_decision_audit import Request, approval
-from pytest_tla import ObligationError, ToolError
-from pytest_tla.mutations import audit_mutations
+from pytest_tlaplus import ObligationError, ToolError
+from pytest_tlaplus.mutations import audit_mutations
 
 
 def run(fault):

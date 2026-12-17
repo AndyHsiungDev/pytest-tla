@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from pytest_tla import Contract, TraceMismatch
-from pytest_tla.replay import replay
+from pytest_tlaplus import Contract, TraceMismatch
+from pytest_tlaplus.replay import replay
 
 DELIVERY = Contract(
     Path(__file__).with_name("Delivery.tla"),

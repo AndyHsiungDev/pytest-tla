@@ -21,7 +21,7 @@ def test_async_watch_observes_the_result_after_await(pytester):
         import asyncio
         from pathlib import Path
         import pytest
-        from pytest_tla import Contract
+        from pytest_tlaplus import Contract
 
         class Request:
             status = "pending"
@@ -43,7 +43,7 @@ def test_manual_observations_are_isolated_and_unmarked_tests_need_no_tlc(pyteste
     pytester.makefile(".tla", Approval=(EXAMPLES / "Approval.tla").read_text())
     pytester.makepyfile("""
         from pathlib import Path
-        from pytest_tla import Contract
+        from pytest_tlaplus import Contract
         import pytest
 
         contract = Contract(Path("Approval.tla"), fields=("status", "decided"))
@@ -69,7 +69,7 @@ def test_multiple_contracts_cannot_silently_shadow_each_other(pytester):
     pytester.makefile(".tla", Approval=(EXAMPLES / "Approval.tla").read_text())
     pytester.makepyfile("""
         from pathlib import Path
-        from pytest_tla import Contract
+        from pytest_tlaplus import Contract
         import pytest
 
         contract = Contract(Path("Approval.tla"), fields=("status",))
@@ -90,7 +90,7 @@ def test_watch_is_restored_for_an_unmarked_test(pytester):
     pytester.makepyfile("""
         from pathlib import Path
         import pytest
-        from pytest_tla import Contract
+        from pytest_tlaplus import Contract
 
         class Request:
             status = "pending"
@@ -117,7 +117,7 @@ def test_plain_test_can_request_the_recorder_during_its_call(pytester):
     pytester.makepyfile("""
         from pathlib import Path
         import pytest
-        from pytest_tla import Contract
+        from pytest_tlaplus import Contract
 
         @pytest.mark.tla(Contract(Path("Approval.tla"), fields=("status",)))
         def test_dynamic(request):
@@ -133,7 +133,7 @@ def test_setup_watch_is_restored_before_teardown_even_on_failure(pytester):
     pytester.makepyfile(test_scope="""
         from pathlib import Path
         import pytest
-        from pytest_tla import Contract
+        from pytest_tlaplus import Contract
 
         class Request:
             status = "pending"

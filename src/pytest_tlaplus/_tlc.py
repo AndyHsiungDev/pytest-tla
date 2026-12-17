@@ -153,7 +153,7 @@ def _dependencies(output, module, work, name, siblings):
 def first_mismatch(
     module: Path, wrapper: str, sample_count: int
 ) -> tuple[int | None, dict[str, str]]:
-    with TemporaryDirectory(prefix="pytest-tla-") as directory:
+    with TemporaryDirectory(prefix="pytest-tlaplus-") as directory:
         work = Path(directory)
         (work / "PytestTrace.tla").write_text(wrapper)
         (work / "PytestTrace.cfg").write_text(
@@ -179,7 +179,7 @@ def first_mismatch(
 def _model_workspace(module: Path, invariants: tuple[str, ...]) -> Iterator[Path]:
     if module.suffix != ".tla" or not module.is_file():
         raise ToolError(f"Cannot find TLA+ module {module}")
-    with TemporaryDirectory(prefix="pytest-tla-") as directory:
+    with TemporaryDirectory(prefix="pytest-tlaplus-") as directory:
         work = Path(directory)
         (work / module.name).write_bytes(module.read_bytes())
         rules = "".join(f"INVARIANT {name}\n" for name in invariants)

@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from pytest_tla import Contract
-from pytest_tla.coverage import explore
+from pytest_tlaplus import Contract
+from pytest_tlaplus.coverage import explore
 
 pytest.importorskip("hypothesis")
 pytest_plugins = ["pytester"]
@@ -144,7 +144,7 @@ def test_delivery(tla, payload):
 
 
 CHALLENGE = HEADER + """
-from pytest_tla import Contract, Fault, Scenario
+from pytest_tlaplus import Contract, Fault, Scenario
 fault = Fault("duplicate", 3, lambda rows: rows[-1]["writes"] == 2)
 contract = Contract(DELIVERY.module, DELIVERY.fields, DELIVERY.invariants,
                     (Scenario("retry", lambda rows: rows[-1]["retryDone"], (fault,)),))

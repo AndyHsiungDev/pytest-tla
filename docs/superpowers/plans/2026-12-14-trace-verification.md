@@ -2,7 +2,7 @@
 
 > **For agentic workers**  Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task by task. Track steps with checkboxes.
 
-**Goal**  Verify the first phase of pytest-tla against independent expectations and explain the result to open source developers.
+**Goal**  Verify the first phase of pytest-tlaplus against independent expectations and explain the result to open source developers.
 
 **Architecture**  Use the existing Contract interface and a standalone delivery model. Keep the oracle in tests and the developer diagrams in the README. Preserve the seven-phase checklist as the project record.
 
@@ -30,7 +30,7 @@
 ### Task 1: Prove the bounded trace verdicts
 
 **Files**  Create `examples/Delivery.tla`, `examples/Delivery.cfg` and `tests/test_delivery.py`.
-Modify `tests/test_contract.py` and `src/pytest_tla/contract.py` if checks expose a gap.
+Modify `tests/test_contract.py` and `src/pytest_tlaplus/contract.py` if checks expose a gap.
 
 **Interfaces**  Consume `Contract.check(observations, *, scenario=None, fault=None)`.
 Preserve `TraceMismatch.observation` as a one-based index. Produce the delivery model for Task 2.

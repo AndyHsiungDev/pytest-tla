@@ -19,7 +19,7 @@
 
 ### Task 1: Share model identity between pytest, coverage and Git checks
 
-**Files**  src/pytest_tla/{_evidence,plugin,coverage,impact}.py, tests/test_{provenance,impact}.py, docs/regression.md and README.md.
+**Files**  src/pytest_tlaplus/{_evidence,plugin,coverage,impact}.py, tests/test_{provenance,impact}.py, docs/regression.md and README.md.
 
 **Interfaces**  Export a SHA-256 digest alongside model, fields and invariants for each verified node. Compare these facts in both consumers. Use `Inventory.report_evidence(run)` on a decoded pytest report. Keep `Inventory.report(traces)` for direct replay.
 
