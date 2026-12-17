@@ -19,9 +19,9 @@ An approval looks successful, but the audit trail has no decision.
 | How can we tell the test caught it? | The original test succeeds on healthy code. On the faulty copy the status assertion still passes and TLC rejects observation 2. |
 | When does that evidence expire? | Revisit it after changes to the model, bounds, writers, snapshot, transaction scope, fixtures or fault injection. |
 
-The [approval audit](https://github.com/AndyHsiungDev/pytest-tla/blob/main/examples/test_decision_audit.py) implements activation,
+The [approval audit](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/examples/test_decision_audit.py) implements activation,
 an omitted write and a faulty observer as [executable obligations](obligations.md).
-The [pytest integration tests](https://github.com/AndyHsiungDev/pytest-tla/blob/main/tests/test_obligations.py) cover missing controls,
+The [pytest integration tests](https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/tests/test_obligations.py) cover missing controls,
 surviving faults and incorrect failures. Writer discovery, manifest loading and
 evidence tracking across revisions remain proposals.
 

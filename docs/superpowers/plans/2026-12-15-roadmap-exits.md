@@ -158,7 +158,7 @@ temporary local clone and run the following from that checkout, with
 import json
 import os
 from pathlib import Path
-from pytest_tla.impact import assess
+from pytest_tlaplus.impact import assess
 
 work = Path(os.environ["WORK"])
 baseline = json.loads((work / "baseline.json").read_text())

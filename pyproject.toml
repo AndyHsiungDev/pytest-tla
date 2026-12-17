@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pytest-tlaplus"
-version = "0.1.1"
+version = "0.1.2"
 description = "Check observed pytest traces against TLA+ models with TLC"
 requires-python = ">=3.11"
 dependencies = ["pytest>=8"]
@@ -29,15 +29,15 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/AndyHsiungDev/pytest-tla"
+Homepage = "https://github.com/AndyHsiungDev/pytest-tlaplus"
 Documentation = "https://pytest-tla.readthedocs.io/en/latest/"
-Examples = "https://github.com/AndyHsiungDev/pytest-tla/tree/main/examples"
-Contributing = "https://github.com/AndyHsiungDev/pytest-tla/blob/main/CONTRIBUTING.md"
-Source = "https://github.com/AndyHsiungDev/pytest-tla"
-Issues = "https://github.com/AndyHsiungDev/pytest-tla/issues"
+Examples = "https://github.com/AndyHsiungDev/pytest-tlaplus/tree/main/examples"
+Contributing = "https://github.com/AndyHsiungDev/pytest-tlaplus/blob/main/CONTRIBUTING.md"
+Source = "https://github.com/AndyHsiungDev/pytest-tlaplus"
+Issues = "https://github.com/AndyHsiungDev/pytest-tlaplus/issues"
 
 [project.entry-points.pytest11]
-pytest_tla = "pytest_tla.plugin"
+pytest_tlaplus = "pytest_tlaplus.plugin"
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "examples"]

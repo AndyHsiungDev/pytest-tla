@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from pytest_tla import Contract
+from pytest_tlaplus import Contract
 
 pytest.importorskip("django")
 from django.db import connection, models, transaction

@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from pytest_tla import Contract, TraceMismatch
-from pytest_tla.coverage import explore
+from pytest_tlaplus import Contract, TraceMismatch
+from pytest_tlaplus.coverage import explore
 
 DELIVERY = Contract(
     Path(__file__).parents[1] / "examples/Delivery.tla",

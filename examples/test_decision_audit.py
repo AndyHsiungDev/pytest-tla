@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from pytest_tla import Contract, Fault, Scenario
+from pytest_tlaplus import Contract, Fault, Scenario
 
 
 def approved(rows):

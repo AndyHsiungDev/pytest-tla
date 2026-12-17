@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from pytest_tla import Contract, ToolError, TraceMismatch
-from pytest_tla.coverage import explore
+from pytest_tlaplus import Contract, ToolError, TraceMismatch
+from pytest_tlaplus.coverage import explore
 
 MODEL = Contract(Path(__file__).parents[1] / "examples/Withdrawals.tla",
                  ("event", "balance", "a", "b"), ("Conserved",))

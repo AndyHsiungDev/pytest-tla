@@ -43,10 +43,16 @@ jobs:
           uv pip install --python .release-venv/bin/python dist/*.whl
           cd "$RUNNER_TEMP"
           "$GITHUB_WORKSPACE/.release-venv/bin/python" - <<'PY'
-          import pytest_tla.plugin
-          from importlib.metadata import entry_points
+          from importlib.metadata import entry_points, version
+          from importlib.util import find_spec
+          from pytest_tlaplus import Contract
+          import pytest_tlaplus.plugin
 
-          assert any(ep.value == "pytest_tla.plugin" for ep in entry_points(group="pytest11"))
+          assert Contract is not None
+          assert find_spec("pytest_tla") is None
+          assert version("pytest-tlaplus")
+          assert any(ep.name == "pytest_tlaplus" and ep.value == "pytest_tlaplus.plugin"
+                     for ep in entry_points(group="pytest11"))
           PY
       - uses: actions/upload-artifact@v4
         with:

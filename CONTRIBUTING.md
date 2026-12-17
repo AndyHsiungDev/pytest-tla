@@ -1,11 +1,11 @@
-# Contributing to pytest-tla
+# Contributing to pytest-tlaplus
 
 ## Reproduce an issue
 
-Open a [GitHub issue](https://github.com/AndyHsiungDev/pytest-tla/issues)
+Open a [GitHub issue](https://github.com/AndyHsiungDev/pytest-tlaplus/issues)
 with the smallest model and pytest test that demonstrate the problem.
 Include the command, expected result, actual output, OS and versions of
-Python, pytest, pytest-tla, Java and TLC. Remove credentials, customer data
+Python, pytest, pytest-tlaplus, Java and TLC. Remove credentials, customer data
 and private paths from traces and logs.
 
 ## Set up a checkout

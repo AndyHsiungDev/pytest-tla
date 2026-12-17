@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from pytest_tla import Contract, Fault, Scenario
+from pytest_tlaplus import Contract, Fault, Scenario
 
 MODEL = Contract(Path(__file__).with_name("Withdrawals.tla"),
                  ("event", "balance", "a", "b"), ("Conserved",))

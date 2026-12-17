@@ -29,7 +29,7 @@
 
 ### Task 1: Django transaction boundaries
 
-**Files**  examples/Recovery.tla, examples/Recovery.cfg, examples/test_django_recovery.py, src/pytest_tla/plugin.py
+**Files**  examples/Recovery.tla, examples/Recovery.cfg, examples/test_django_recovery.py, src/pytest_tlaplus/plugin.py
 
 **Interfaces**  Recorder.transaction(snapshot) observes terminal transaction outcomes. Use an independent SQLite file reader and explicit remote acceptance during an uncommitted Django atomic block.
 
@@ -41,7 +41,7 @@
 
 ### Task 2: Paired mutations
 
-**Files**  src/pytest_tla/mutations.py, tests/test_mutations.py, examples/test_decision_audit.py
+**Files**  src/pytest_tlaplus/mutations.py, tests/test_mutations.py, examples/test_decision_audit.py
 
 **Interfaces**  audit_mutations(contract, scenario, invariant, mutant, run) returns separate control, model, implementation and observer records. Use ordinary TLC for the model and Contract.check for observed challenges.
 
@@ -53,7 +53,7 @@
 
 ### Task 3: Bounded coverage
 
-**Files**  src/pytest_tla/coverage.py, tests/test_coverage.py
+**Files**  src/pytest_tlaplus/coverage.py, tests/test_coverage.py
 
 **Interfaces**  Finite labelled paths with projected samples define targets. Aggregate evidence by node ID. JSON exposes observed, possible, missing, unreachable and unresolved.
 
@@ -65,7 +65,7 @@
 
 ### Task 4: Generation and replay
 
-**Files**  src/pytest_tla/replay.py, tests/test_replay.py, examples, pyproject.toml
+**Files**  src/pytest_tlaplus/replay.py, tests/test_replay.py, examples, pyproject.toml
 
 **Interfaces**  Use a bounded TLC path inventory for commands. replay starts from a fresh driver. Save the minimal failing command and payload list for deterministic replay. Keep Hypothesis and solver dependencies optional.
 
@@ -77,7 +77,7 @@
 
 ### Task 5: PR enforcement
 
-**Files**  src/pytest_tla/impact.py, tests/test_impact.py, .github/workflows
+**Files**  src/pytest_tlaplus/impact.py, tests/test_impact.py, .github/workflows
 
 **Interfaces**  Read base and head trees and a versioned inventory. Compare writer candidates, model and test coverage. Save selection and revision evidence as JSON. Reject empty or weakened obligations.
 

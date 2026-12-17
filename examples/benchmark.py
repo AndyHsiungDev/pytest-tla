@@ -7,10 +7,10 @@ from itertools import product
 from statistics import median
 from time import perf_counter_ns
 
-from pytest_tla import TraceMismatch
-from pytest_tla.coverage import explore
-from pytest_tla.plugin import Recorder
-from pytest_tla.timing import measure_tlc
+from pytest_tlaplus import TraceMismatch
+from pytest_tlaplus.coverage import explore
+from pytest_tlaplus.plugin import Recorder
+from pytest_tlaplus.timing import measure_tlc
 
 from .delivery import DELIVERY
 

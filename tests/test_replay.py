@@ -2,9 +2,9 @@ from pathlib import Path
 
 import pytest
 
-from pytest_tla import TraceMismatch
-from pytest_tla.coverage import explore
-from pytest_tla.replay import Case, SchedulingError, replay, schedules
+from pytest_tlaplus import TraceMismatch
+from pytest_tlaplus.coverage import explore
+from pytest_tlaplus.replay import Case, SchedulingError, replay, schedules
 from tests.test_coverage import DELIVERY
 from examples.delivery import Driver, exposes_duplicate
 

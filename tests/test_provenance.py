@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from pytest_tla import Contract, ToolError
-from pytest_tla.coverage import explore
+from pytest_tlaplus import Contract, ToolError
+from pytest_tlaplus.coverage import explore
 
 pytest_plugins = ["pytester"]
 EXAMPLES = Path(__file__).parents[1] / "examples"

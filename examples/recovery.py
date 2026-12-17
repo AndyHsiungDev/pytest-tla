@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from pytest_tla import Contract, Fault, Scenario
+from pytest_tlaplus import Contract, Fault, Scenario
 
 MODEL = Path(__file__).with_name("Recovery.tla")
 FIELDS = ("phase", "accepted", "approved", "writes")

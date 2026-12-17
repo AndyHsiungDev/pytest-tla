@@ -18,7 +18,7 @@ _required = pytest.StashKey[list[_obligations.Case]]()
 
 
 def pytest_addoption(parser):
-    group = parser.getgroup("pytest-tla")
+    group = parser.getgroup("pytest-tlaplus")
     group.addoption("--tla-base", help="Compare the committed pytest-tla.toml inventory against this Git revision")
     group.addoption("--tla-report", type=Path, help="Write verified histories and PR evidence as JSON")
 

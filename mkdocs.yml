@@ -1,6 +1,6 @@
-site_name: pytest-tla
+site_name: pytest-tlaplus
 site_url: !ENV READTHEDOCS_CANONICAL_URL
-repo_url: https://github.com/AndyHsiungDev/pytest-tla
+repo_url: https://github.com/AndyHsiungDev/pytest-tlaplus
 edit_uri: edit/main/docs/
 
 nav:

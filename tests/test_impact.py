@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from pytest_tla.impact import assess
+from pytest_tlaplus.impact import assess
 
 pytest_plugins = ["pytester"]
 MODEL = Path(__file__).parents[1] / "examples/Approval.tla"
@@ -23,7 +23,7 @@ nodes = ["test_flow.py::test_approve"]
 SOURCE = """
 from pathlib import Path
 import pytest
-from pytest_tla import Contract
+from pytest_tlaplus import Contract
 
 @pytest.mark.tla(Contract(Path("Approval.tla"), ("status", "decided"), ("DecisionRecorded",)))
 def test_approve(tla):
