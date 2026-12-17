@@ -1,0 +1,69 @@
+name: Publish to PyPI
+
+on:
+  pull_request:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
+      - name: Verify version matches tag
+        if: github.ref_type == 'tag'
+        run: |
+          python - <<'PY'
+          import os
+          import tomllib
+
+          with open("pyproject.toml", "rb") as f:
+              version = tomllib.load(f)["project"]["version"]
+          assert os.environ["GITHUB_REF_NAME"] == f"v{version}"
+          PY
+      - name: Build distributions
+        run: uv build
+      - name: Validate distributions
+        run: uvx twine check --strict dist/*
+      - name: Smoke test installed wheel
+        run: |
+          uv venv --python 3.13 .release-venv
+          uv pip install --python .release-venv/bin/python dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$GITHUB_WORKSPACE/.release-venv/bin/python" - <<'PY'
+          import pytest_tla.plugin
+          from importlib.metadata import entry_points
+
+          assert any(ep.value == "pytest_tla.plugin" for ep in entry_points(group="pytest11"))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
