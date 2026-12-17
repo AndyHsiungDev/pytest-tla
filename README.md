@@ -21,12 +21,15 @@ the first observation it cannot explain.
 
 You need Python 3.11+, pytest 8+, Java on `PATH` and a local
 [`tla2tools.jar`](https://github.com/tlaplus/tlaplus/releases/tag/v1.7.4) from TLA+ tools 1.7.4.
-From the repository root in an activated virtual environment, run
+Set the path to the TLC jar, then install the plugin in an activated virtual environment:
 
 ```sh
 export TLA2TOOLS_JAR=/absolute/path/to/tla2tools.jar
-python -m pip install .
+python -m pip install pytest-tlaplus
 ```
+
+For a uv-managed project, use `uv add --dev pytest-tlaplus` instead.
+To install directly from a source checkout, run `python -m pip install .` from the repository root.
 
 ## Quickstart
 
