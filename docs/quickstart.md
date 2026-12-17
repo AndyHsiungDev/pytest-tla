@@ -23,7 +23,7 @@ python -m pip install .
 ```
 
 Once the alpha is published on PyPI, use
-`python -m pip install pytest-tla` instead. Pytest discovers the plugin
+`python -m pip install pytest-tlaplus` instead, or `uv add --dev pytest-tlaplus`. Pytest discovers the plugin
 automatically. Unmarked tests need no Java process.
 
 ## Run your first trace check
